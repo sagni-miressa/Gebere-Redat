@@ -130,9 +130,15 @@
   <script>
     document.getElementById('priceForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      const rawPrice = Number(document.getElementById('price').value);
+      if (rawPrice < 100 || rawPrice > 25000) {
+        alert('Validation Error: Price per quintal must be between 100 and 25,000 ETB.');
+        return;
+      }
+
       const commodity = document.getElementById('commodity').value;
       const [region, market] = document.getElementById('market').value.split('|');
-      const price = Number(document.getElementById('price').value).toLocaleString();
+      const price = rawPrice.toLocaleString();
       const dateVal = document.getElementById('entryDate').value;
 
       const row = document.createElement('tr');
