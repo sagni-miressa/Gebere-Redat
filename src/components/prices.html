@@ -148,6 +148,16 @@
       document.getElementById('priceTableBody').prepend(row);
       this.reset();
     });
+
+    // Live search filter for market price table
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      const rows = document.querySelectorAll('#priceTableBody tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
   </script>
 </body>
 </html>
