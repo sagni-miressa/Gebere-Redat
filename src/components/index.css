@@ -41,3 +41,13 @@
   gap: 20px;
   border: none;
 }
+.brand-logo,
+.top-nav-links,
+.top-search-bar,
+.top-user-actions {
+  display: flex;
+  align-items: center;
+}
+
+
+
