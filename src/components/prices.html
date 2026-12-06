@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gebere-Redat | Daily Price Management</title>
+  <link rel="stylesheet" href="prices.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="top-navbar">
+      <div class="brand-logo">ገበሬ-ረዳት (Gebere-Redat) Admin Portal</div>
+      <div class="top-user-actions">
+        <span>Regional Enumerator: <strong>Sagni M.</strong></span>
+      </div>
+    </header>
+
+    <main class="dashboard-canvas">
+      <aside class="sidebar-nav">
+        <a href="index.html">Dashboard</a>
+        <a href="prices.html" class="active">Price Management</a>
+        <a href="commodities.html">Commodities & Markets</a>
+        <a href="ussd.html">USSD Simulator (*999#)</a>
+        <a href="security.html">Security & SMS Logs</a>
+      </aside>
+
+      <div class="dashboard-content">
+        <div class="page-header">
+          <h1>Daily Price Management</h1>
+          <p>Submit verified regional market prices to update live USSD (*999#) & SMS farmer feeds.</p>
+        </div>
+
+        <section class="price-workspace">
+          <!-- Left Form Card -->
+          <div class="glass-card">
+            <h2>Update Daily Price</h2>
+            <form id="priceForm">
+              <div class="form-group">
+                <label for="commodity">Commodity</label>
+                <select id="commodity">
+                  <option value="Teff (White)">Teff (White) - ነጭ ጤፍ</option>
+                  <option value="Wheat">Wheat - ስንዴ</option>
+                  <option value="Maize">Maize - በቆሎ</option>
+                  <option value="Barley">Barley - ገብስ</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="market">Region / Market</label>
+                <select id="market">
+                  <option value="Addis Ababa|Addis - Merkato">Oromia / Addis - Merkato</option>
+                  <option value="Amhara|Bahir Dar">Amhara - Bahir Dar</option>
+                  <option value="Oromia|Adama Market">Oromia - Adama Market</option>
+                  <option value="Sidama|Hawassa">Sidama - Hawassa</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="price">Current Price (ETB / Quintal)</label>
+                <input type="number" id="price" placeholder="e.g., 2900" required>
+              </div>
+
+              <div class="form-group">
+                <label for="entryDate">Date</label>
+                <input type="date" id="entryDate" value="2026-12-06" required>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-save">Save Price</button>
+                <button type="reset" class="btn-cancel">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Data Table Card -->
+          <div class="glass-card">
+            <div class="table-header">
+              <h2 style="margin:0;">Recent Price Entries - All Markets</h2>
+              <input type="text" class="search-box" id="searchInput" placeholder="Search commodity or market...">
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Commodity</th>
+                  <th>Region</th>
+                  <th>Market</th>
+                  <th>Price (ETB/q)</th>
+                  <th>Change</th>
+                  <th>Entered By</th>
+                </tr>
+              </thead>
+              <tbody id="priceTableBody">
+                <tr>
+                  <td>Dec 06, 2026</td>
+                  <td>Teff (White)</td>
+                  <td>Oromia</td>
+                  <td>Addis - Merkato</td>
+                  <td>2,900</td>
+                  <td class="trend-up">▲ 2.1%</td>
+                  <td>Admin_Abebe</td>
+                </tr>
+                <tr>
+                  <td>Dec 06, 2026</td>
+                  <td>Wheat</td>
+                  <td>Amhara</td>
+                  <td>Bahir Dar</td>
+                  <td>1,650</td>
+                  <td class="trend-down">▼ 0.8%</td>
+                  <td>Admin_Kebede</td>
+                </tr>
+                <tr>
+                  <td>Dec 05, 2026</td>
+                  <td>Maize</td>
+                  <td>Oromia</td>
+                  <td>Adama Market</td>
+                  <td>1,320</td>
+                  <td class="trend-up">▲ 1.5%</td>
+                  <td>Admin_Sagni</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('priceForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const commodity = document.getElementById('commodity').value;
+      const [region, market] = document.getElementById('market').value.split('|');
+      const price = Number(document.getElementById('price').value).toLocaleString();
+      const dateVal = document.getElementById('entryDate').value;
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${dateVal}</td>
+        <td>${commodity}</td>
+        <td>${region}</td>
+        <td>${market}</td>
+        <td>${price}</td>
+        <td class="trend-up">▲ New</td>
+        <td>Admin_Sagni</td>
+      `;
+      document.getElementById('priceTableBody').prepend(row);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
