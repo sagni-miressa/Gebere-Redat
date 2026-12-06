@@ -73,3 +73,14 @@
   border-radius: 12px;
 }
 
+.widgets-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.widget-card {
+  min-height: 220px;
+  padding: 16px;
+  border-radius: 12px;
+}
