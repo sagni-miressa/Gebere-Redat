@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gebere-Redat agricultural commodities and regional market directory for price transparency.">
+  <meta name="author" content="yoseph shibiru">
+  <title>Gebere-Redat | Commodities &amp; Markets</title>
+</head>
+<body>
+  <header>
+    <p><strong>ገበሬ-ረዳት (Gebere-Redat)</strong></p>
+    <p>Digital Market Access &amp; Yield Financial Safeguard Platform</p>
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="prices.html">Price Management</a></li>
+        <li><a href="commodities.html" aria-current="page">Commodities &amp; Markets</a></li>
+        <li><a href="ussd.html">USSD Simulator (*999#)</a></li>
+        <li><a href="security.html">Security &amp; SMS Logs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Commodities &amp; Regional Markets</h1>
+    <p>
+      Reference catalog of tracked agricultural commodities and major regional market hubs supporting
+      <abbr title="Unstructured Supplementary Service Data">USSD</abbr> (<kbd>*999#</kbd>) and
+      <abbr title="Short Message Service">SMS</abbr> price lookups. Last catalog review:
+      <time datetime="2026-12-07">December 7, 2026</time>.
+    </p>
+
+    <section aria-labelledby="commodities-heading">
+      <h2 id="commodities-heading">Tracked Commodities</h2>
+      <table>
+        <caption>Registered Agricultural Commodities (<code>commodities</code>)</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">English Name</th>
+            <th scope="col">Amharic Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Primary Market</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Teff (White)</td>
+            <td>ነጭ ጤፍ</td>
+            <td>Cereal</td>
+            <td>Merkato</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Wheat</td>
+            <td>ስንዴ</td>
+            <td>Cereal</td>
+            <td>Adama Market</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Maize</td>
+            <td>በቆሎ</td>
+            <td>Grain</td>
+            <td>Shashemene</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Barley</td>
+            <td>ገብስ</td>
+            <td>Cereal</td>
+            <td>Debre Markos</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">Total active commodities shown: 4</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section aria-labelledby="markets-heading">
+      <h2 id="markets-heading">Regional Market Centers</h2>
+      <table>
+        <caption>Active Market Hubs (<code>markets</code>)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Market Name</th>
+            <th scope="col">Region</th>
+            <th scope="col">Zone / Sub-city</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Merkato</td>
+            <td>Addis Ababa</td>
+            <td>Addis Ketema</td>
+          </tr>
+          <tr>
+            <td>Adama Market</td>
+            <td>Oromia</td>
+            <td>East Shewa</td>
+          </tr>
+          <tr>
+            <td>Shashemene</td>
+            <td>Oromia</td>
+            <td>West Arsi</td>
+          </tr>
+          <tr>
+            <td>Debre Markos</td>
+            <td>Amhara</td>
+            <td>East Gojjam</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="add-commodity-heading">
+      <h2 id="add-commodity-heading">Add Commodity Entry (HTML Form Structure)</h2>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>New Commodity Details</legend>
+          <p>
+            <label for="english-name">English Name:</label>
+            <input type="text" id="english-name" name="name" required>
+          </p>
+          <p>
+            <label for="amharic-name">Amharic Name:</label>
+            <input type="text" id="amharic-name" name="amharic_name" required>
+          </p>
+          <p>
+            <label for="category">Category:</label>
+            <select id="category" name="category" required>
+              <option value="">-- Select Category --</option>
+              <option value="Cereal">Cereal</option>
+              <option value="Grain">Grain</option>
+              <option value="Pulse">Pulse</option>
+              <option value="Oilseed">Oilseed</option>
+            </select>
+          </p>
+          <p>
+            <label for="primary-market">Primary Market:</label>
+            <input type="text" id="primary-market" name="primary_market" required>
+          </p>
+          <button type="submit">Save Commodity</button>
+          <button type="reset">Clear</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <aside aria-label="Platform Notes">
+      <h2>Market &amp; Access Notes</h2>
+      <dl>
+        <dt>Delala Price Gap</dt>
+        <dd>Published reference markets help smallholder farmers compare fair rates before selling.</dd>
+        <dt>Feature Phone Access</dt>
+        <dd>Farmers without smartphones can query commodity prices via <code>*999#</code> and receive SMS summaries.</dd>
+      </dl>
+
+      <details>
+        <summary>Commit Scope Reminder</summary>
+        <p>This commit contains pure HTML5 markup only. CSS styling and JavaScript behavior will be added in later steps.</p>
+      </details>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Gebere-Redat Team &mdash; AASTU Internet Programming</p>
+  </footer>
+</body>
+</html>
