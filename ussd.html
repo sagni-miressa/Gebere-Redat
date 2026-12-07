@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gebere-Redat | USSD Simulator</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0f1c15; color: #f3f4f6; display: flex; min-height: 100vh; }
+    nav { width: 240px; background: rgba(20, 38, 28, 0.95); padding: 24px; border-right: 1px solid #2d4a3a; }
+    nav h2 { color: #f59e0b; margin-top: 0; }
+    nav a { display: block; color: #d1d5db; text-decoration: none; padding: 10px 12px; border-radius: 6px; margin-bottom: 6px; }
+    nav a.active, nav a:hover { background: #1e3a2b; color: #10b981; font-weight: 600; }
+    main { flex: 1; padding: 32px; display: flex; gap: 32px; }
+    .phone { width: 280px; background: #111827; border: 4px solid #374151; border-radius: 28px; padding: 20px; }
+    .screen { background: #1f2937; padding: 16px; border-radius: 10px; min-height: 180px; font-family: monospace; color: #10b981; }
+    .logs { flex: 1; background: rgba(26, 48, 36, 0.85); border: 1px solid #2d4a3a; padding: 20px; border-radius: 12px; }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px; border: none; }
+    button { background: #10b981; color: #062114; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>ገበሬ-ረዳት</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="prices.html">Price Management</a>
+    <a href="commodities.html">Commodities & Markets</a>
+    <a href="ussd.html" class="active">USSD Simulator (*999#)</a>
+    <a href="security.html">Security & SMS Logs</a>
+  </nav>
+  <main>
+    <div class="phone">
+      <h3 style="text-align:center; color:#f59e0b;">*999# Feature Phone</h3>
+      <div class="screen" id="ussdScreen">
+        CON እንኳን ወደ ገበሬ-ረዳት በደህና መጡ:<br>1. ጤፍ (Teff)<br>2. ስንዴ (Wheat)<br>3. በቆሎ (Maize)
+      </div>
+      <input type="text" id="ussdInput" placeholder="Enter 1, 2, or 3">
+      <button onclick="document.getElementById('ussdScreen').innerHTML='END ጤፍ (White Teff) - Merkato:<br>Min: 2,800 | Max: 3,000 ETB/q<br>SMS Receipt Sent!'">Send USSD</button>
+    </div>
+    <div class="logs">
+      <h2>Telecom HTTP POST Webhook Payload</h2>
+      <pre style="color:#f59e0b;">POST /api/v1/ussd/callback
+{
+  "sessionId": "ATUid_994821",
+  "phoneNumber": "+251911000000",
+  "serviceCode": "*999#",
+  "text": "1*1"
+}</pre>
+    </div>
+  </main>
+</body>
+</html>
