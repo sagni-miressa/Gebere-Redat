@@ -1,62 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gebere-Redat | Overview Dashboard</title>
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
   <div class="page-wrapper">
-  <header class="top-navbar">
-    <div class="brand-logo"></div>
-    <nav class="top-nav-links"></nav>
-    <div class="top-search-bar"></div>
-    <div class="top-user-actions"></div>
-  </header>
-
-  <main class="dashboard-canvas">
-    <aside class="sidebar-nav"></aside>
-
-    <div class="dashboard-content">
-      <section class="kpi-grid">
-        <div class="kpi-card">Total Farmer <br> 18, 450 <br>+5.2%
-          <svg height="32px" style="position: relative; top: -37px; left: 40px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <title>farmer</title>
-          <path d="M12,2C9.5,2 7.5,3.5 7,6L2,7V8.5H22V7L17,6C16.5,3.5 14.5,2 12,2M8,10A4,4 0 0,0 12,14A4,4 0 0,0 16,10H8M12,16C7.58,16 4,17.79 4,20V22H20V20C20,17.79 16.42,16 12,16Z" />
-          </svg>
-        </div>
-        <div class="kpi-card">Total Trader <br>2,100 <br>3.1%
-          <svg height="32px" style="position: relative; top: -37px; left: 46px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <title>finance</title>
-          <path d="M6,16.5L3,19.44V11H6M11,14.66L9.43,13.32L8,14.64V7H11M16,13L13,16V3H16M18.81,12.81L17,11H22V16L20.21,14.21L13,21.36L9.53,18.34L5.75,22H3L9.47,15.66L13,18.64" />
-          </svg>
-        </div>
-        <div class="kpi-card">Total Transactions <br> ETB 8.2M <br>+13%
-        <svg height="32px" style="position: relative; top: -37px; left: 86px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <title>currency-usd</title>
-          <path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z" /></svg>
-        </div>
-        <div class="kpi-card">Active Listings <br> 12, 9000
-          <svg height="32px" style="position: relative; top: -17px; left: 40px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <title>list</title>
-          <path d="M7,5H21V7H7V5M7,13V11H21V13H7M4,4.5A1.5,1.5 0 0,1 5.5,6A1.5,1.5 0 0,1 4,7.5A1.5,1.5 0 0,1 2.5,6A1.5,1.5 0 0,1 4,4.5M4,10.5A1.5,1.5 0 0,1 5.5,12A1.5,1.5 0 0,1 4,13.5A1.5,1.5 0 0,1 2.5,12A1.5,1.5 0 0,1 4,10.5M7,19V17H21V19H7M4,16.5A1.5,1.5 0 0,1 5.5,18A1.5,1.5 0 0,1 4,19.5A1.5,1.5 0 0,1 2.5,18A1.5,1.5 0 0,1 4,16.5Z" />
-          </svg>
+    <header class="top-navbar">
+      <div class="brand-logo">ገበሬ-ረዳት (Gebere-Redat) Admin Portal</div>
+      <div class="top-user-actions">
+        <span>Platform Overview &bull; <strong>Live</strong></span>
       </div>
-      </section>
+    </header>
 
-      <section class="charts-row">
-        <div class="chart-card line-chart-card"></div>
-        <div class="chart-card pie-chart-card"></div>
-      </section>
+    <main class="dashboard-canvas">
+      <aside class="sidebar-nav">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="prices.html">Price Management</a>
+        <a href="commodities.html">Commodities &amp; Markets</a>
+        <a href="ussd.html">USSD Simulator (*999#)</a>
+        <a href="security.html">Security &amp; SMS Logs</a>
+      </aside>
 
-      <section class="widgets-row">
-        <div class="widget-card recent-transactions-card"></div>
-        <div class="widget-card pending-verifications-card"></div>
-        <div class="widget-card top-commodities-card"></div>
-      </section>
-    </div>
-  </main>
-</div>
+      <div class="dashboard-content">
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Farmers</span>
+            <strong class="kpi-value">18,450</strong>
+            <span class="kpi-trend up">+5.2%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Traders</span>
+            <strong class="kpi-value">2,100</strong>
+            <span class="kpi-trend up">+3.1%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Transactions</span>
+            <strong class="kpi-value">ETB 8.2M</strong>
+            <span class="kpi-trend up">+13%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Listings</span>
+            <strong class="kpi-value">12,900</strong>
+            <span class="kpi-trend">Verified</span>
+          </div>
+        </section>
+
+        <section class="charts-row">
+          <div class="chart-card line-chart-card">
+            <h3>Regional Commodity Price Trends</h3>
+            <p>Weekly quintal averages across Merkato, Adama, Bahir Dar, and Hawassa.</p>
+          </div>
+          <div class="chart-card pie-chart-card">
+            <h3>Channel Usage Split</h3>
+            <p>USSD (*999#): 78% &bull; SMS Alerts: 17% &bull; Web Portal: 5%</p>
+          </div>
+        </section>
+
+        <section class="widgets-row">
+          <div class="widget-card recent-transactions-card">
+            <h3>Recent Market Updates</h3>
+            <p>White Teff (Merkato) &mdash; 2,900 ETB/q</p>
+          </div>
+          <div class="widget-card pending-verifications-card">
+            <h3>Pending Enumerator Logs</h3>
+            <p>4 regional submissions awaiting review</p>
+          </div>
+          <div class="widget-card top-commodities-card">
+            <h3>Top Queried Staples (*999#)</h3>
+            <p>1. White Teff &bull; 2. Wheat &bull; 3. Maize</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
