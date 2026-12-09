@@ -133,43 +133,6 @@
     </main>
   </div>
 
-  <script>
-    document.getElementById('priceForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const rawPrice = Number(document.getElementById('price').value);
-      if (rawPrice < 100 || rawPrice > 25000) {
-        alert('Validation Error: Price per quintal must be between 100 and 25,000 ETB.');
-        return;
-      }
 
-      const commodity = document.getElementById('commodity').value;
-      const [region, market] = document.getElementById('market').value.split('|');
-      const price = rawPrice.toLocaleString();
-      const dateVal = document.getElementById('entryDate').value;
-
-      const row = document.createElement('tr');
-      row.innerHTML = `
-        <td>${dateVal}</td>
-        <td>${commodity}</td>
-        <td>${region}</td>
-        <td>${market}</td>
-        <td>${price}</td>
-        <td class="trend-up">▲ New</td>
-        <td>Admin_Sagni</td>
-      `;
-      document.getElementById('priceTableBody').prepend(row);
-      this.reset();
-    });
-
-    // Live search filter for market price table
-    document.getElementById('searchInput').addEventListener('input', function() {
-      const query = this.value.toLowerCase();
-      const rows = document.querySelectorAll('#priceTableBody tr');
-      rows.forEach(row => {
-        const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(query) ? '' : 'none';
-      });
-    });
-  </script>
 </body>
 </html>
